@@ -10,8 +10,10 @@
 
 - [x] 项目计划与验收标准：[docs/项目计划.md](docs/项目计划.md)
 - [x] 关键难点与对策：[docs/关键难点与对策.md](docs/关键难点与对策.md)
+- [x] 项目评估：[docs/项目评估.md](docs/项目评估.md)
 - [x] 数据通路验证：Azure Japan East（Ubuntu 24.04 / ARM64）上的小型转发服务，可访问 TMDB
 - [x] 服务端代码：[server/relay.py](server/relay.py)（纯 Python 标准库，HTTPS :9443）
+- [x] GitHub Issue 模板、PR 模板、标签与 `v0.1.0` Milestone（阶段 Issue #1–#7）
 - [ ] Android 客户端（Kotlin + Jetpack Compose）
 - [ ] GitHub Actions CI、可安装 APK、v0.1.0 Release
 
@@ -58,12 +60,14 @@ Base URL：`https://20-222-22-227.sslip.io:9443`
 ## 仓库结构
 
 ```
-docs/                     项目计划、关键难点与对策
+docs/                     项目计划、项目评估、关键难点与对策
+.github/                  Issue / PR 模板（Actions 在阶段 3 加入）
 server/                   数据转发服务（Python 标准库）
   relay.py                服务的全部代码
   daiying-relay.service   systemd 单元模板
   daiying-relay.env.example
   README.md               接口说明与部署记录
+CONTRIBUTING.md           分支、提交与安全约定
 ```
 
 Android 客户端目录将在阶段 3 加入（`:app` 单模块）。

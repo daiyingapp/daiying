@@ -1,0 +1,44 @@
+name: 缺陷报告
+description: 报告一个可复现的问题
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望发生什么？
+      placeholder: 简要描述问题。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统版本
+      placeholder: 例如 Redmi Note 12 / Android 14
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      options:
+        - 搜索
+        - 详情页
+        - 待看首页
+        - 已看记录
+        - 数据服务
+        - 其他
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图或日志（可选）
+      description: 截图请直接拖进来；日志请不要包含任何密钥。
