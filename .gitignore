@@ -1,0 +1,19 @@
+# Local tooling, tokens and service-principal credentials — never commit
+.tooling/
+.env
+local.properties
+*.keystore
+*.jks
+
+# Android / Gradle
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+
+# OS
+.DS_Store
+Thumbs.db
