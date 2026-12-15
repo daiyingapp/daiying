@@ -1,1 +1,80 @@
-# daiying
+# 待影（Daiying）
+
+> 把想看的，安排进日历。
+
+待影是一个 Android 观影计划工具：输入片名 → 查看影片资料 → 定一个“计划观看日” → 在待看清单里看到倒计时 → 看完后打分、写一句短评。
+
+**项目目前处于早期阶段**：计划与难点文档已定稿，Azure 数据转发服务已部署并验证；**Android 客户端尚未开始搭建**，下一阶段将按 [项目计划](docs/项目计划.md) 逐步推进。
+
+## 当前进展
+
+- [x] 项目计划与验收标准：[docs/项目计划.md](docs/项目计划.md)
+- [x] 关键难点与对策：[docs/关键难点与对策.md](docs/关键难点与对策.md)
+- [x] 数据通路验证：Azure Japan East（Ubuntu 24.04 / ARM64）上的小型转发服务，可访问 TMDB
+- [x] 服务端代码：[server/relay.py](server/relay.py)（纯 Python 标准库，HTTPS :9443）
+- [ ] Android 客户端（Kotlin + Jetpack Compose）
+- [ ] GitHub Actions CI、可安装 APK、v0.1.0 Release
+
+## 为什么需要转发服务
+
+TMDB 的 API 与图片域名在国内网络通常不可直连。App 不直接访问 TMDB，而是访问我们自己的服务器：
+
+```
+Android App（待影）
+        │  HTTPS :9443
+        ▼
+Azure 数据转发服务（server/relay.py）
+        │  TMDB Read Access Token 只保存在服务器
+        ▼
+api.themoviedb.org / image.tmdb.org
+```
+
+服务器同时做海报缓存和简单的内存缓存，并把结果整理成 App 直接可用的 `Movie` 结构。TMDB 令牌不会进入 App、文档或仓库。
+
+### 已验证的接口
+
+Base URL：`https://20-222-22-227.sslip.io:9443`
+
+| 接口 | 示例 | 结果 |
+| --- | --- | --- |
+| 健康检查 | `/healthz` | `200`，`0.66s`（直连） |
+| 搜索 | `/v1/search?q=星际穿越` | `200`，返回 5 条影片结果 |
+| 详情 | `/v1/detail/tmdb-movie-157336` | `200`，片长 169 分钟，类型 冒险/剧情/科幻 |
+| 剧集详情 | `/v1/detail/tmdb-tv-225008`（《漫长的季节》） | `200`，1 季 12 集 |
+| 海报 | `posterUrl`（`/img/w500/….jpg`） | `200`，`image/jpeg`，约 80 KB |
+
+接口字段、错误码、缓存与部署说明见 [server/README.md](server/README.md)。
+
+## 规划中的产品（v0.1）
+
+- **搜索**：输入片名，显示加载 / 无结果 / 出错状态
+- **影片详情**：中英文名、年份、电影或剧集、评分、类型、片长或季数、简介、海报
+- **设定日期**：日期选择器 + 今天 / 明天 / 本周六快捷选项
+- **待看首页**：按“已过期 / 今天 / 接下来”分组，显示应用内倒计时
+- **看完闭环**：标记看完 → 1–5 星 + 一句话短评 → 进入“已看”列表
+- **本地持久化**：重开 App 后清单、日期、评分、短评仍在
+- **明确不做**：登录、云同步、系统通知提醒、社交、逐集追踪（见计划文档）
+
+## 仓库结构
+
+```
+docs/                     项目计划、关键难点与对策
+server/                   数据转发服务（Python 标准库）
+  relay.py                服务的全部代码
+  daiying-relay.service   systemd 单元模板
+  daiying-relay.env.example
+  README.md               接口说明与部署记录
+```
+
+Android 客户端目录将在阶段 3 加入（`:app` 单模块）。
+
+## 开发与贡献
+
+- 技术路线：原生 Android，Kotlin + Jetpack Compose（Material 3），minSdk 26
+- 分支约定：`main` 保持可运行；改动走功能分支 + PR（`feat/…`、`docs/…`、`fix/…`）
+- 提交信息：Conventional Commits，例如 `feat(search): 支持片名防抖搜索`
+- 详细阶段、验收标准与 GitHub 协作方式见 [docs/项目计划.md](docs/项目计划.md)
+
+## 许可
+
+尚未决定（待仓库公开范围与使用场景确认后再补充）。

@@ -1,0 +1,36 @@
+[Unit]
+Description=Daiying metadata relay (TMDB proxy)
+Documentation=https://github.com/daiyingapp/daiying/tree/main/server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=daiying
+Group=daiying
+RuntimeDirectory=daiying-relay
+RuntimeDirectoryMode=0750
+EnvironmentFile=/etc/daiying-relay.env
+Environment=PYTHONUNBUFFERED=1
+# Copy the current Let's Encrypt certificate into a place the unprivileged
+# service user can read. ExecStartPre runs again on every restart, including
+# restarts triggered by the certbot deploy hook.
+ExecStartPre=+/usr/bin/install -m 0600 -o daiying -g daiying /etc/letsencrypt/live/20-222-22-227.sslip.io/fullchain.pem /run/daiying-relay/fullchain.pem
+ExecStartPre=+/usr/bin/install -m 0600 -o daiying -g daiying /etc/letsencrypt/live/20-222-22-227.sslip.io/privkey.pem /run/daiying-relay/privkey.pem
+ExecStart=/usr/bin/python3 /opt/daiying-relay/relay.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+
+# Modest hardening for a small prototype service.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/cache/daiying-relay /run/daiying-relay
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryMax=200M
