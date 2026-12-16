@@ -4,7 +4,7 @@
 
 待影是一个 **Flutter 跨平台**观影计划工具：输入片名 → 查看影片资料 → 定一个“计划观看日” → 在待看清单里看到倒计时 → 看完后打分、写一句短评。**v0.1 先交付 Android，基本可用后再做 iOS 的构建与上架。**
 
-**项目目前处于阶段 3 完成、进入阶段 4 的状态**：计划、评估、架构与难点文档已定稿，Azure 数据转发服务已部署并验证；Flutter 工程骨架、双主题票根占位页、Analyze/Test 与 Android CI 已跑通，首个 debug APK 已构建。接下来按 [项目计划](docs/项目计划.md) 接入真实数据与完整流程。
+**项目目前处于阶段 4 完成、进入阶段 5 的状态**：计划、评估、架构与难点文档已定稿，Azure 数据转发服务已部署并验证；Flutter 工程骨架、双主题票根占位页、导航转场、Domain/Drift 数据层与单元测试已跑通，debug APK 构建成功。接下来按 [项目计划](docs/项目计划.md) 接入真实数据与完整流程。
 
 ## 当前进展
 
@@ -18,7 +18,9 @@
 - [x] GitHub Issue 模板、PR 模板、标签与 `v0.1.0` Milestone（阶段 Issue #1–#7）
 - [x] 阶段 3：Flutter 工程骨架（双主题 tokens、票根组件、三个占位页、Riverpod、go_router）
 - [x] GitHub Actions CI（analyze + test + debug APK + artifact），本地首个 debug APK 构建成功
-- [ ] 阶段 4–9：真实数据、完整流程、评分与打磨、v0.1.0 Release
+- [x] 阶段 4：Domain 模型（Movie / WatchItem / 日期工具）、DTO/Mapper、Drift/SQLite 本地仓储与单元测试
+- [x] 转场动效：页面 220ms 淡入 + 轻微上滑，待看/已看切换 180ms 淡入
+- [ ] 阶段 5–9：真实数据接入、完整流程、评分与打磨、v0.1.0 Release
 
 ## 为什么需要转发服务
 

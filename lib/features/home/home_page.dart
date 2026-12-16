@@ -66,9 +66,21 @@ class _HomePageState extends ConsumerState<HomePage> {
                 _buildTabs(context),
                 const SizedBox(height: 4),
                 Expanded(
-                  child: _tab == 0
-                      ? _buildPendingTab(context)
-                      : const _WatchedPlaceholder(),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 180),
+                    switchInCurve: Curves.easeOut,
+                    switchOutCurve: Curves.easeIn,
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: child,
+                    ),
+                    child: KeyedSubtree(
+                      key: ValueKey(_tab),
+                      child: _tab == 0
+                          ? _buildPendingTab(context)
+                          : const _WatchedPlaceholder(),
+                    ),
+                  ),
                 ),
               ],
             ),
