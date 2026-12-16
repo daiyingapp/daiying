@@ -17,6 +17,25 @@ build/
 __pycache__/
 *.pyc
 
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+*.lock.bak
+/coverage/
+**/ios/Flutter/.last_build_id
+app.*.symbols
+app.*.map.json
+.widget_preview/
+*.ipr
+*.iws
+ios/Pods/
+ios/.symlinks/
+macos/Pods/
+
 # OS
 .DS_Store
 Thumbs.db

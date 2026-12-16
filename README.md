@@ -12,6 +12,7 @@
 - [x] 关键难点与对策：[docs/关键难点与对策.md](docs/关键难点与对策.md)
 - [x] 项目评估：[docs/项目评估.md](docs/项目评估.md)
 - [x] 技术架构：[docs/架构.md](docs/架构.md)（Flutter 跨平台 · Android 先行）
+- [x] 视觉方向：双主题票根（明亮 = 网格纸底 + 票根；暗黑 = 暗房棕黑底 + 票根；设计稿本地保留）
 - [x] 数据通路验证：Azure Japan East（Ubuntu 24.04 / ARM64）上的小型转发服务，可访问 TMDB
 - [x] 服务端代码：[server/relay.py](server/relay.py)（纯 Python 标准库，HTTPS :9443）
 - [x] GitHub Issue 模板、PR 模板、标签与 `v0.1.0` Milestone（阶段 Issue #1–#7）
