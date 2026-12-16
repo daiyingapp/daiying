@@ -4,7 +4,7 @@
 
 待影是一个 **Flutter 跨平台**观影计划工具：输入片名 → 查看影片资料 → 定一个“计划观看日” → 在待看清单里看到倒计时 → 看完后打分、写一句短评。**v0.1 先交付 Android，基本可用后再做 iOS 的构建与上架。**
 
-**项目目前处于早期阶段**：计划、评估、架构与难点文档已定稿，Azure 数据转发服务已部署并验证；**Flutter 客户端尚未开始搭建**，下一阶段将按 [项目计划](docs/项目计划.md) 逐步推进。
+**项目目前处于阶段 3 完成、进入阶段 4 的状态**：计划、评估、架构与难点文档已定稿，Azure 数据转发服务已部署并验证；Flutter 工程骨架、双主题票根占位页、Analyze/Test 与 Android CI 已跑通，首个 debug APK 已构建。接下来按 [项目计划](docs/项目计划.md) 接入真实数据与完整流程。
 
 ## 当前进展
 
@@ -16,8 +16,9 @@
 - [x] 数据通路验证：Azure Japan East（Ubuntu 24.04 / ARM64）上的小型转发服务，可访问 TMDB
 - [x] 服务端代码：[server/relay.py](server/relay.py)（纯 Python 标准库，HTTPS :9443）
 - [x] GitHub Issue 模板、PR 模板、标签与 `v0.1.0` Milestone（阶段 Issue #1–#7）
-- [ ] Flutter 客户端（Android 先行；iOS 后续）
-- [ ] GitHub Actions CI、可安装 APK、v0.1.0 Release
+- [x] 阶段 3：Flutter 工程骨架（双主题 tokens、票根组件、三个占位页、Riverpod、go_router）
+- [x] GitHub Actions CI（analyze + test + debug APK + artifact），本地首个 debug APK 构建成功
+- [ ] 阶段 4–9：真实数据、完整流程、评分与打磨、v0.1.0 Release
 
 ## 为什么需要转发服务
 
@@ -76,7 +77,7 @@ Flutter 客户端将在阶段 3 加入（`android/` 与 `ios/` 目标；v0.1 只
 
 ## 开发与贡献
 
-- 技术路线：**Flutter + Dart** 一套代码，Android 先行、iOS 后续；Android minSdk 26、targetSdk 34
+- 技术路线：**Flutter + Dart** 一套代码，Android 先行、iOS 后续；Android minSdk 26、targetSdk 36（Flutter 3.50 默认）
 - 架构：feature-first 分层（presentation → domain ← data），Riverpod、go_router、Drift；详见 [docs/架构.md](docs/架构.md)
 - 分支约定：`main` 保持可运行；改动走功能分支 + PR（`feat/…`、`docs/…`、`fix/…`）
 - 提交信息：Conventional Commits，例如 `feat(search): 支持片名防抖搜索`
