@@ -1,6 +1,6 @@
 # 参与待影
 
-待影是一个个人主导的独立 Android 产品，流程按正常开源项目来：每个阶段都在 GitHub 上留痕，方便回看决策和迭代。
+待影是一个个人主导的独立 Flutter 跨平台产品（Android 先行，iOS 后续），流程按正常开源项目来：每个阶段都在 GitHub 上留痕，方便回看决策和迭代。
 
 ## 工作流
 
@@ -25,7 +25,7 @@
 
 ## 安全与隐私
 
-- **不要提交**：`.tooling/`、`tmdb-api-key.txt`、`local.properties`、`*.keystore`、任何 TMDB 或 Azure 令牌/密码。
+- **不要提交**：`.tooling/`、`tmdb-api-key.txt`、`local.properties`、`design/`、`handoff/`、`*.keystore`、任何 TMDB 或 Azure 令牌/密码。
 - TMDB 令牌只保存在 Azure 服务器的 `/etc/daiying-relay.env` 中；服务端不记录搜索词和令牌。
 - 推送前看一眼 `git status`，确认没有把本机运行产物或凭据带进来。
 
@@ -36,10 +36,12 @@ git status --short
 git diff --check
 ```
 
-Android 工程加入后，还应在提交前运行：
+Flutter 工程加入后，还应在提交前运行：
 
 ```bash
-./gradlew testDebugUnitTest assembleDebug
+flutter analyze
+flutter test
+flutter build apk --debug
 ```
 
 ## 许可

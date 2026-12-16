@@ -2,19 +2,20 @@
 
 > 把想看的，安排进日历。
 
-待影是一个 Android 观影计划工具：输入片名 → 查看影片资料 → 定一个“计划观看日” → 在待看清单里看到倒计时 → 看完后打分、写一句短评。
+待影是一个 **Flutter 跨平台**观影计划工具：输入片名 → 查看影片资料 → 定一个“计划观看日” → 在待看清单里看到倒计时 → 看完后打分、写一句短评。**v0.1 先交付 Android，基本可用后再做 iOS 的构建与上架。**
 
-**项目目前处于早期阶段**：计划与难点文档已定稿，Azure 数据转发服务已部署并验证；**Android 客户端尚未开始搭建**，下一阶段将按 [项目计划](docs/项目计划.md) 逐步推进。
+**项目目前处于早期阶段**：计划、评估、架构与难点文档已定稿，Azure 数据转发服务已部署并验证；**Flutter 客户端尚未开始搭建**，下一阶段将按 [项目计划](docs/项目计划.md) 逐步推进。
 
 ## 当前进展
 
 - [x] 项目计划与验收标准：[docs/项目计划.md](docs/项目计划.md)
 - [x] 关键难点与对策：[docs/关键难点与对策.md](docs/关键难点与对策.md)
 - [x] 项目评估：[docs/项目评估.md](docs/项目评估.md)
+- [x] 技术架构：[docs/架构.md](docs/架构.md)（Flutter 跨平台 · Android 先行）
 - [x] 数据通路验证：Azure Japan East（Ubuntu 24.04 / ARM64）上的小型转发服务，可访问 TMDB
 - [x] 服务端代码：[server/relay.py](server/relay.py)（纯 Python 标准库，HTTPS :9443）
 - [x] GitHub Issue 模板、PR 模板、标签与 `v0.1.0` Milestone（阶段 Issue #1–#7）
-- [ ] Android 客户端（Kotlin + Jetpack Compose）
+- [ ] Flutter 客户端（Android 先行；iOS 后续）
 - [ ] GitHub Actions CI、可安装 APK、v0.1.0 Release
 
 ## 为什么需要转发服务
@@ -22,7 +23,7 @@
 TMDB 的 API 与图片域名在国内网络通常不可直连。App 不直接访问 TMDB，而是访问我们自己的服务器：
 
 ```
-Android App（待影）
+待影 App（Flutter）
         │  HTTPS :9443
         ▼
 Azure 数据转发服务（server/relay.py）
@@ -47,7 +48,7 @@ Base URL：`https://20-222-22-227.sslip.io:9443`
 
 接口字段、错误码、缓存与部署说明见 [server/README.md](server/README.md)。
 
-## 规划中的产品（v0.1）
+## 规划中的产品（v0.1 · Android 先行）
 
 - **搜索**：输入片名，显示加载 / 无结果 / 出错状态
 - **影片详情**：中英文名、年份、电影或剧集、评分、类型、片长或季数、简介、海报
@@ -55,13 +56,13 @@ Base URL：`https://20-222-22-227.sslip.io:9443`
 - **待看首页**：按“已过期 / 今天 / 接下来”分组，显示应用内倒计时
 - **看完闭环**：标记看完 → 1–5 星 + 一句话短评 → 进入“已看”列表
 - **本地持久化**：重开 App 后清单、日期、评分、短评仍在
-- **明确不做**：登录、云同步、系统通知提醒、社交、逐集追踪（见计划文档）
+- **明确不做**：登录、云同步、系统通知提醒、社交、逐集追踪（见计划文档）；iOS 在 Android v0.1 基本完成后接入
 
 ## 仓库结构
 
 ```
-docs/                     项目计划、项目评估、关键难点与对策
-.github/                  Issue / PR 模板（Actions 在阶段 3 加入）
+docs/                     项目计划、项目评估、技术架构、关键难点与对策
+.github/                  Issue / PR 模板（CI 在阶段 3 加入）
 server/                   数据转发服务（Python 标准库）
   relay.py                服务的全部代码
   daiying-relay.service   systemd 单元模板
@@ -70,11 +71,12 @@ server/                   数据转发服务（Python 标准库）
 CONTRIBUTING.md           分支、提交与安全约定
 ```
 
-Android 客户端目录将在阶段 3 加入（`:app` 单模块）。
+Flutter 客户端将在阶段 3 加入（`android/` 与 `ios/` 目标；v0.1 只构建和验收 Android）。
 
 ## 开发与贡献
 
-- 技术路线：原生 Android，Kotlin + Jetpack Compose（Material 3），minSdk 26
+- 技术路线：**Flutter + Dart** 一套代码，Android 先行、iOS 后续；Android minSdk 26、targetSdk 34
+- 架构：feature-first 分层（presentation → domain ← data），Riverpod、go_router、Drift；详见 [docs/架构.md](docs/架构.md)
 - 分支约定：`main` 保持可运行；改动走功能分支 + PR（`feat/…`、`docs/…`、`fix/…`）
 - 提交信息：Conventional Commits，例如 `feat(search): 支持片名防抖搜索`
 - 详细阶段、验收标准与 GitHub 协作方式见 [docs/项目计划.md](docs/项目计划.md)
